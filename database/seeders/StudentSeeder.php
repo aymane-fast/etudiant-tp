@@ -18,7 +18,32 @@ class StudentSeeder extends Seeder
     {
         $matieres = Matiere::all();
 
-        Student::factory()->count(20)->create()->each(function (Student $student) use ($matieres) {
+        // Create specific test student: Ahmed Bennani
+        $ahmed = Student::create([
+            'nom' => 'Bennani',
+            'prenom' => 'Ahmed',
+            'email' => 'ahmed.bennani@ensias.ma',
+            'age' => 21,
+            'classe_id' => 1, // 2IIR
+        ]);
+
+        $ahmedUser = User::create([
+            'name' => 'Ahmed Bennani',
+            'email' => 'ahmed.bennani@ensias.ma',
+            'password' => Hash::make('password'),
+            'role' => 'student',
+        ]);
+
+        $ahmed->update(['user_id' => $ahmedUser->id]);
+
+        // Attach matieres with good grades for Ahmed
+        $ahmedPivot = $matieres->mapWithKeys(function ($matiere) {
+            return [$matiere->id => ['note' => fake()->randomFloat(2, 12, 18)]];
+        })->toArray();
+        $ahmed->matieres()->attach($ahmedPivot);
+
+        // Create 7 additional random students (total 8 students)
+        Student::factory()->count(7)->create()->each(function (Student $student) use ($matieres) {
             // Create a user account for this student
             $user = User::create([
                 'name' => $student->nom . ' ' . $student->prenom,

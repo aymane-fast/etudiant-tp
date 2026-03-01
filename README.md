@@ -48,7 +48,7 @@ php artisan serve
 - Email: ahmed.bennani@ensias.ma
 - Mot de passe: password
 
-*Note: 20 étudiants et 6 enseignants sont créés lors du seed. Tous utilisent le mot de passe: **password***
+*Note: 8 étudiants et 6 enseignants sont créés lors du seed. Tous utilisent le mot de passe: **password***
 
 ## Permissions par Rôle
 
