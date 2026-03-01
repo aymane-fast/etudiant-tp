@@ -34,19 +34,21 @@ php artisan serve
 - Calcul automatique des moyennes
 - Archivage/restauration d'étudiants
 
-## Comptes par Défaut
+## Comptes de Test
 
-**Admin**: admin@ensias.ma / password
+**Administrateur**
+- Email: admin@ensias.ma
+- Mot de passe: password
 
-**Enseignants** (tous: password):
-- marie.dupont@ensias.ma
-- jean.martin@ensias.ma
-- sophie.bernard@ensias.ma
-- pierre.leroy@ensias.ma
-- isabelle.morel@ensias.ma
-- thomas.girard@ensias.ma
+**Enseignant**
+- Email: marie.dupont@ensias.ma
+- Mot de passe: password
 
-**Étudiants**: 20 comptes créés avec mot de passe: password
+**Étudiant**
+- Email: ahmed.bennani@ensias.ma
+- Mot de passe: password
+
+*Note: 20 étudiants et 6 enseignants sont créés lors du seed. Tous utilisent le mot de passe: **password***
 
 ## Permissions par Rôle
 
@@ -64,7 +66,4 @@ Lors de la création d'un étudiant/enseignant:
 3. Communiquer ces identifiants à l'utilisateur
 
 **Validation**: Email unique, mot de passe minimum 6 caractères
-
-## License
-MIT License
 
