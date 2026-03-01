@@ -6,6 +6,7 @@ use App\Models\Student;
 use App\Models\Classe;
 use Illuminate\Http\Request;
 use App\Models\Matiere;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class StudentController extends Controller
 {
@@ -180,5 +181,19 @@ class StudentController extends Controller
         ->values(); // Reset keys after sorting
         
         return view('students.classement', compact('students'));
+    }
+
+    /**
+     * Export student grade report as PDF
+     */
+    public function exportReleve(Student $student)
+    {
+        $student->load('matieres', 'classe');
+        $moyenne = $student->moyenne();
+        $mention = $student->getMention($moyenne);
+        
+        $pdf = Pdf::loadView('students.releve-pdf', compact('student', 'moyenne', 'mention'));
+        
+        return $pdf->download('releve-notes-' . $student->nom . '-' . $student->prenom . '.pdf');
     }
 }

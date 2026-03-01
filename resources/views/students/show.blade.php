@@ -5,6 +5,14 @@
 @section('subheader', 'Fiche étudiant détaillée')
 
 @section('actions')
+    @if(auth()->user()->isAdmin() || auth()->user()->isTeacher())
+    <a href="{{ route('students.releve', $student->id) }}"
+       class="inline-flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-xl shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+        </svg>
+        Export PDF
+    </a>
     <a href="{{ route('students.edit', $student->id) }}"
        class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -12,6 +20,7 @@
         </svg>
         Modifier
     </a>
+    @endif
     <a href="{{ route('students.index') }}"
        class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-xl shadow-sm">
         ← Retour

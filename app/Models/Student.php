@@ -36,6 +36,17 @@ class Student extends Model
         return $this->matieres()->avg('note');
     }
 
+    public function getMention($moyenne = null)
+    {
+        $moyenne = $moyenne ?? $this->moyenne();
+        
+        if ($moyenne < 10) return 'Ajourné';
+        if ($moyenne < 12) return 'Passable';
+        if ($moyenne < 14) return 'Assez Bien';
+        if ($moyenne < 16) return 'Bien';
+        return 'Très Bien';
+    }
+
     public function scopeAdmis($query)
     {
         return $query->whereHas('matieres', function($q){
