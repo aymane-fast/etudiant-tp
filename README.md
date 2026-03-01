@@ -50,6 +50,39 @@ php artisan serve
 
 *Note: 8 étudiants et 6 enseignants sont créés lors du seed. Tous utilisent le mot de passe: **password***
 
+## Aperçu
+
+### Page d'Accueil
+![Page d'accueil](images/home.png)
+
+### Tableaux de Bord
+
+**Dashboard Administrateur**
+![Dashboard Admin](images/dashboard-admin.png)
+
+**Dashboard Enseignant**
+![Dashboard Enseignant](images/dashboard-enseignant.png)
+
+**Dashboard Étudiant**
+![Dashboard Étudiant](images/dashboard-student.png)
+
+### Gestion des Étudiants
+
+**Liste des Étudiants**
+![Index Étudiants](images/index-etudiants.png)
+
+**Profil Étudiant**
+![Profil Étudiant](images/profile-etudiant.png)
+
+**Classement**
+![Classement](images/classement.png)
+
+### Gestion des Enseignants
+![Index Enseignants](images/index-enseignants.png)
+
+### Export PDF
+![Export PDF](images/export-relever-pdf.png)
+
 ## Permissions par Rôle
 
 **Admin**: Accès complet (étudiants, enseignants, classes, matières)
